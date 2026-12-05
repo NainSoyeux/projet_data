@@ -2,16 +2,16 @@
 
 ## Question du projet
 
-Quels dossiers de sociétés françaises à comptes publics l'analyste financier de Vigie Partenaires doit-il examiner pour maximiser le rappel des redressements ou liquidations judiciaires à douze mois ?
+Quels dossiers de sociétés françaises aux comptes annuels publics l'analyste de Vigie Partenaires doit-il examiner en priorité pour repérer le plus de défaillances judiciaires dans les douze mois ?
 
 ## Les six lignes du cadrage
 
-1. **Décision** : L'analyste de Vigie Partenaires priorise les sociétés à examiner.
-2. **Cible** : Premier redressement/liquidation BODACC sous 12 mois ; sociétés françaises à comptes publics.
-3. **Métrique** : Budget fixé avant test (5 % envisagés) ; rappel = cas repérés/cas totaux ; précision = cas repérés/dossiers vus.
-4. **Garde-fous** : Pas de données futures ; test chronologique ; suivi 12 mois ; revue humaine.
-5. **Données** : INPI, BODACC, Sirene ; SIREN, comptes individuels et dates de disponibilité.
-6. **Plan** : naive secteur/taille, best logit, heavy boosting ; J1 cadrage→J2 données→J3 modèles→J4 rendu ; Mathis/Romain à répartir.
+1. **Décision** : L'analyste classe les sociétés pour examiner d'abord les dossiers les plus risqués.
+2. **Cible** : Premier jugement BODACC de redressement ou de liquidation dans les douze mois pour une société éligible.
+3. **Métrique** : À budget fixé avant le test, mesurer la part des défaillances repérées (rappel) et la part des alertes confirmées (précision).
+4. **Garde-fous** : Tester sur une période ultérieure avec douze mois de suivi, sans données futures ni décision automatique.
+5. **Données** : Joindre par SIREN les comptes INPI, les jugements BODACC et le profil Sirene, avec leurs dates.
+6. **Plan** : Du cadrage au rendu, l'équipe préparera les données puis comparera naive (secteur/taille), best (logistique) et heavy (boosting) ; rôles à répartir.
 
 ## Qui sommes-nous ?
 
