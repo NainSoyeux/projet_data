@@ -2,13 +2,13 @@
 
 ## Question du projet
 
-Quels dossiers de sociétés françaises à comptes publics l'analyste financier de Vigie Partenaires doit-il examiner pour maximiser le rappel des redressements ou liquidations judiciaires à douze mois parmi les 5 % contrôlés ?
+Quels dossiers de sociétés françaises à comptes publics l'analyste financier de Vigie Partenaires doit-il examiner pour maximiser le rappel des redressements ou liquidations judiciaires à douze mois ?
 
 ## Les six lignes du cadrage
 
-1. **Décision** : Examiner 5 % des sociétés à risque (analyste de Vigie Partenaires).
+1. **Décision** : L'analyste de Vigie Partenaires priorise les sociétés à examiner.
 2. **Cible** : Premier redressement/liquidation BODACC sous 12 mois ; sociétés françaises à comptes publics.
-3. **Métrique** : Rappel@5 % = cas repérés / cas totaux ; précision@5 % en contrôle.
+3. **Métrique** : Budget fixé avant test (5 % envisagés) ; rappel = cas repérés/cas totaux ; précision = cas repérés/dossiers vus.
 4. **Garde-fous** : Pas de données futures ; test chronologique ; suivi 12 mois ; revue humaine.
 5. **Données** : INPI, BODACC, Sirene ; SIREN, comptes individuels et dates de disponibilité.
 6. **Plan** : naive secteur/taille, best logit, heavy boosting ; J1 cadrage→J2 données→J3 modèles→J4 rendu ; Mathis/Romain à répartir.
