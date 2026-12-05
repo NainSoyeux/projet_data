@@ -1,8 +1,12 @@
 # Cahier des charges — Anticiper la défaillance des entreprises françaises
 
-## Question du projet
+## Problématique du projet
 
-Quels dossiers de sociétés françaises aux comptes annuels publics l'analyste de Vigie Partenaires doit-il examiner en priorité pour repérer le plus de défaillances judiciaires dans les douze mois ?
+Dans quelle mesure les états financiers annuels publics permettent-ils d’anticiper, à douze mois, l’entrée en redressement ou liquidation judiciaire d’une société française ?
+
+## Question de décision pour le jalon 1
+
+Quelles sociétés françaises aux comptes annuels publics l'analyste financier de Vigie Partenaires doit-il examiner en priorité pour repérer la plus grande part des redressements ou liquidations judiciaires survenant dans les douze mois ?
 
 ## Les six lignes du cadrage
 
