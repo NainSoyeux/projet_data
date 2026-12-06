@@ -2,24 +2,20 @@
 
 ## Problématique du projet
 
-Dans quelle mesure les états financiers annuels publics permettent-ils d’anticiper, à douze mois, l’entrée en redressement ou liquidation judiciaire d’une société française ?
-
-## Question de décision pour le jalon 1
-
-Quelles sociétés françaises aux comptes annuels publics l'analyste financier de Vigie Partenaires doit-il examiner en priorité pour repérer la plus grande part des redressements ou liquidations judiciaires survenant dans les douze mois ?
+À partir des comptes annuels publics des sociétés françaises, quels indicateurs, quelles évolutions sur plusieurs années et quels seuils l'analyste de Vigie Partenaires doit-il surveiller pour repérer un risque accru de redressement ou de liquidation judiciaire dans les douze mois ?
 
 ## Cadrage
 
-1. **Décision** : L'analyste classe les sociétés pour examiner d'abord les dossiers les plus risqués.
-2. **Cible** : Premier jugement BODACC de redressement ou de liquidation dans les douze mois pour une société éligible.
-3. **Métrique** : À budget fixé avant le test, mesurer la part des défaillances repérées (rappel) et la part des alertes confirmées (précision).
-4. **Garde-fous** : Tester sur une période ultérieure avec douze mois de suivi, sans données futures ni décision automatique.
-5. **Données** : Joindre par SIREN les comptes INPI, les jugements BODACC et le profil Sirene, avec leurs dates.
-6. **Plan** : Du cadrage au rendu, l'équipe préparera les données puis comparera naive (secteur/taille), best (logistique) et heavy (boosting) ; rôles à répartir.
+1. **Décision** : L'analyste choisit les indicateurs et les seuils financiers à surveiller pour signaler une hausse du risque.
+2. **Cible** : Premier jugement BODACC de redressement ou de liquidation dans les douze mois suivant la date de prévision.
+3. **Métrique** : Comparer le taux de défaillance à douze mois selon les valeurs des indicateurs au taux global, puis le vérifier sur une période future.
+4. **Garde-fous** : Utiliser seulement les comptes déjà publiés, tester sur des années ultérieures et ne pas confondre association et causalité.
+5. **Données** : Relier par SIREN les comptes INPI, les jugements BODACC et le profil Sirene, en conservant plusieurs exercices et leurs dates.
+6. **Plan** : Après la collecte, comparer des seuils simples (naive), une régression logistique (best) et le boosting (heavy), puis valider les indicateurs ; rôles à répartir.
 
 ## Qui sommes-nous ?
 
-**Persona.** Nous incarnons les analystes financiers de Vigie Partenaires, cabinet fictif. Notre client pilote est Manufacture Horizon, entreprise fictive ; sa directrice financière, Camille Durand, signe la validation du projet et de l'usage du score.
+**Persona.** Nous incarnons les analystes financiers de Vigie Partenaires, cabinet fictif. Notre client pilote est Manufacture Horizon, entreprise fictive ; sa directrice financière, Camille Durand, valide les indicateurs et leurs seuils avant tout usage.
 
 ### Membres du groupe
 
