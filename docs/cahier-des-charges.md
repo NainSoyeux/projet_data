@@ -2,16 +2,16 @@
 
 ## Problématique du projet
 
-À partir des comptes annuels publics des sociétés françaises, quels indicateurs, quelles évolutions sur plusieurs années et quels seuils l'analyste de Vigie Partenaires doit-il surveiller pour repérer un risque accru de redressement ou de liquidation judiciaire dans les douze mois ?
+Quels signaux financiers dans l'historique des comptes annuels publics des sociétés françaises l'analyste de Vigie Partenaires doit-il surveiller pour repérer un risque accru de redressement ou de liquidation judiciaire dans les douze mois ?
 
 ## Cadrage
 
-1. **Décision** : L'analyste choisit les indicateurs et les seuils financiers à surveiller pour signaler une hausse du risque.
+1. **Décision** : L'analyste choisit les signaux financiers à surveiller : valeurs, évolutions et seuils.
 2. **Cible** : Premier jugement BODACC de redressement ou de liquidation dans les douze mois suivant la date de prévision.
-3. **Métrique** : Comparer le taux de défaillance à douze mois selon les valeurs des indicateurs au taux global, puis le vérifier sur une période future.
+3. **Métrique** : Comparer le taux de défaillance à douze mois associé aux signaux retenus au taux global, puis le vérifier sur une période future.
 4. **Garde-fous** : Utiliser seulement les comptes déjà publiés, tester sur des années ultérieures et ne pas confondre association et causalité.
 5. **Données** : Relier par SIREN les comptes INPI, les jugements BODACC et le profil Sirene, en conservant plusieurs exercices et leurs dates.
-6. **Plan** : Après la collecte, comparer des seuils simples (naive), une régression logistique (best) et le boosting (heavy), puis valider les indicateurs ; rôles à répartir.
+6. **Plan** : Après la collecte, comparer des seuils simples (naive), une régression logistique (best) et le boosting (heavy), puis valider les signaux ; rôles à répartir.
 
 ## Qui sommes-nous ?
 
