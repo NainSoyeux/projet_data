@@ -2,7 +2,7 @@
 
 ## Problématique du projet
 
-Quels signaux financiers dans l'historique des comptes annuels publics des sociétés françaises l'analyste de Vigie Partenaires doit-il surveiller pour repérer un risque accru de redressement ou de liquidation judiciaire dans les douze mois ?
+Quels signaux financiers dans l'historique des comptes annuels publics des sociétés françaises l'analyste financier chargé du projet doit-il surveiller pour repérer un risque accru de redressement ou de liquidation judiciaire dans les douze mois ?
 
 ## Cadrage
 
@@ -15,12 +15,12 @@ Quels signaux financiers dans l'historique des comptes annuels publics des soci�
 
 ## Qui sommes-nous ?
 
-**Persona.** Nous incarnons les analystes financiers de Vigie Partenaires, cabinet fictif. Notre client pilote est Manufacture Horizon, entreprise fictive ; sa directrice financière, Camille Durand, valide les indicateurs et leurs seuils avant tout usage.
+**Persona.** Nous incarnons une société d'analyse financière. Nos clients sont des banques et des investisseurs qui évaluent les entreprises de leurs portefeuilles ; le responsable des risques du client signe le cahier des charges et valide les seuils retenus (nom à préciser).
 
 ### Membres du groupe
 
 **Mathis Lucas.** Après deux années de classe préparatoire MP, j'ai intégré Centrale Méditerranée. Je suis actuellement en dernière année dans la filière DDEFI, spécialisation Data & Décision, et j'ai effectué un échange universitaire à Séville en génie industriel. Je souhaite travailler dans le conseil en transformation digitale, notamment sur des projets de data et d'intelligence artificielle. J'ai choisi cette filière pour développer mes compétences en statistiques, en optimisation et en machine learning afin de répondre à des problématiques concrètes d'aide à la décision. Je m'intéresse à la finance, à l'économie, aux investissements et à l'exploitation des données financières. Je pratique également le sport et la production musicale. Mes tâches dans le projet restent à répartir.
 
-Romain Lafont
+**Romain Lafont.** Parcours, métier visé, choix de la filière et centres d'intérêt : à compléter.
 
-**Avant la remise :** compléter la présentation de Romain et attribuer les tâches de chaque jalon. Un courriel distinct doit présenter le projet et les deux membres à l'enseignant.
+**Avant la remise :** nommer le signataire, compléter la présentation de Romain et attribuer les tâches de chaque jalon. Un courriel distinct doit présenter le projet et les deux membres à l'enseignant.
