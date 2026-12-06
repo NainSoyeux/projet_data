@@ -23,7 +23,7 @@ Quelles sociétés françaises aux comptes annuels publics l'analyste financier 
 
 ### Membres du groupe
 
-**Mathis Lucas.** Après deux années de classe préparatoire MP, il a intégré Centrale Méditerranée. Il est en dernière année de la filière DDEFI, spécialisation Data & Décision, et a effectué un échange universitaire à Séville en génie industriel. Il souhaite travailler dans le conseil en transformation digitale, notamment sur des projets de data et d'intelligence artificielle. Il a choisi cette filière pour renforcer ses compétences en statistiques, optimisation et machine learning au service de l'aide à la décision. Il s'intéresse à la finance, à l'économie, aux investissements et aux données financières ; il pratique aussi le sport et la production musicale. Ses tâches dans le projet restent à répartir.
+**Mathis Lucas.** Après deux années de classe préparatoire MP, j'ai intégré Centrale Méditerranée. Je suis actuellement en dernière année dans la filière DDEFI, spécialisation Data & Décision, et j'ai effectué un échange universitaire à Séville en génie industriel. Je souhaite travailler dans le conseil en transformation digitale, notamment sur des projets de data et d'intelligence artificielle. J'ai choisi cette filière pour développer mes compétences en statistiques, en optimisation et en machine learning afin de répondre à des problématiques concrètes d'aide à la décision. Je m'intéresse à la finance, à l'économie, aux investissements et à l'exploitation des données financières. Je pratique également le sport et la production musicale. Mes tâches dans le projet restent à répartir.
 
 Romain Lafont
 
