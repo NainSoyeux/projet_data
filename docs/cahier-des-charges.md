@@ -21,9 +21,10 @@ Quelles sociétés françaises aux comptes annuels publics l'analyste financier 
 
 **Persona.** Nous incarnons les analystes financiers de Vigie Partenaires, cabinet fictif. Notre client pilote est Manufacture Horizon, entreprise fictive ; sa directrice financière, Camille Durand, signe la validation du projet et de l'usage du score.
 
-** Membres du groupe**
+### Membres du groupe
 
-Mathis Lucas
+**Mathis Lucas.** Après deux années de classe préparatoire MP, il a intégré Centrale Méditerranée. Il est en dernière année de la filière DDEFI, spécialisation Data & Décision, et a effectué un échange universitaire à Séville en génie industriel. Il souhaite travailler dans le conseil en transformation digitale, notamment sur des projets de data et d'intelligence artificielle. Il a choisi cette filière pour renforcer ses compétences en statistiques, optimisation et machine learning au service de l'aide à la décision. Il s'intéresse à la finance, à l'économie, aux investissements et aux données financières ; il pratique aussi le sport et la production musicale. Ses tâches dans le projet restent à répartir.
+
 Romain Lafont
 
-**Avant la remise :** compléter ces présentations et attribuer les tâches de chaque jalon. Un courriel distinct doit présenter le projet et les deux membres à l'enseignant.
+**Avant la remise :** compléter la présentation de Romain et attribuer les tâches de chaque jalon. Un courriel distinct doit présenter le projet et les deux membres à l'enseignant.
