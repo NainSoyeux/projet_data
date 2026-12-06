@@ -11,11 +11,11 @@ Quels signaux financiers dans l'historique des comptes annuels publics des soci�
 3. **Métrique** : Comparer le taux de défaillance à douze mois associé aux signaux retenus au taux global, puis le vérifier sur une période future.
 4. **Garde-fous** : Utiliser seulement les comptes déjà publiés, tester sur des années ultérieures et ne pas confondre association et causalité.
 5. **Données** : Relier par SIREN les comptes INPI, les jugements BODACC et le profil Sirene, en conservant plusieurs exercices et leurs dates.
-6. **Plan** : Après la collecte, comparer des seuils simples (naive), une régression logistique (best) et le boosting (heavy), puis valider les signaux ; rôles à répartir.
+6. **Plan** : Après la collecte, comparer des seuils simples (naive), une régression logistique (best) et le boosting (heavy), puis valider les signaux. Les rôles restent à répartir.
 
 ## Qui sommes-nous ?
 
-**Persona.** Nous incarnons une société d'analyse financière. Nos clients sont des banques et des investisseurs qui évaluent les entreprises de leurs portefeuilles ; le responsable des risques du client signe le cahier des charges et valide les seuils retenus (nom à préciser).
+**Persona.** Nous incarnons une société d'analyse financière. Nos clients sont des banques et des investisseurs qui évaluent les entreprises de leurs portefeuilles. Le responsable des risques du client signe le cahier des charges et valide les seuils retenus (nom à préciser).
 
 ### Membres du groupe
 
