@@ -21,13 +21,14 @@ Quels signaux financiers issus de l'analyse pluriannuelle des comptes annuels pu
    - **Romain — Analyse exploratoire** : étudier la qualité, la couverture et les
      biais potentiels des données ; décrire la fréquence des procédures et analyser
      les principaux ratios financiers selon le statut à douze mois.
-   - **Mathis — Modèle naïf** : construire une référence fondée sur des seuils
-     simples de ratios financiers, afin de comparer les modèles plus complexes à
-     une règle métier interprétable. Un KNN pourra être testé en complément.
+   - **Mathis — Modèle naïf** : construire un modèle de référence simple et
+     interprétable, fondé sur des seuils de ratios financiers, par exemple un arbre
+     de décision peu profond (CART), afin d’évaluer la valeur ajoutée des modèles
+     plus complexes.
    - **Romain — Modèle best** : entraîner une régression logistique pour estimer la
      probabilité qu’une entreprise connaisse son premier redressement ou sa première
      liquidation judiciaire dans les douze mois.
-   - **Mathis — Modèle heavy** : entraîner un modèle de gradient boosting intégrant
+   - **Mathis — Modèle heavy** : entraîner un modèle XGBoost intégrant
      les ratios financiers, leurs évolutions pluriannuelles et les variables de
      contexte disponibles à la date de prévision.
    - **Romain — Analyse de l’historique et robustesse** : mesurer l’apport des
@@ -37,8 +38,6 @@ Quels signaux financiers issus de l'analyse pluriannuelle des comptes annuels pu
      sur le jeu de test jamais utilisé, à l’aide du rappel, de la précision et du
      taux de procédure parmi les entreprises signalées ; formuler les limites et
      les recommandations d’usage métier.
-
-
 
 ## Qui sommes-nous ?
 
