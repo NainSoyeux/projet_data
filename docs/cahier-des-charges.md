@@ -21,6 +21,9 @@ Quels signaux financiers issus de l'analyse pluriannuelle des comptes annuels pu
 
 **Mathis Lucas.** Après deux années de classe préparatoire MP, j'ai intégré Centrale Méditerranée. Je suis actuellement en dernière année dans la filière DDEFI, spécialisation Data & Décision, et j'ai effectué un échange universitaire à Séville en génie industriel. Je souhaite travailler dans le conseil en transformation digitale, notamment sur des projets de data et d'intelligence artificielle. J'ai choisi cette filière pour développer mes compétences en statistiques, en optimisation et en machine learning afin de répondre à des problématiques concrètes d'aide à la décision. Je m'intéresse à la finance, à l'économie, aux investissements et à l'exploitation des données financières. Je pratique également le sport et la production musicale.
 
-**Romain Lafont.** Parcours, métier visé, choix de la filière et centres d'intérêt : à compléter.
+**Romain Lafont.** Je suis actuellement en dernière année à Centrale Méditerranée, école d’ingénieurs que j’ai intégrée après deux années de classes préparatoires scientifiques (PCSI/PC). Au cours de ma formation d’ingénieur généraliste, j’ai développé un intérêt particulier pour l’économie et la finance, que j’ai approfondi lors d’un échange universitaire à Bologne, avant de me spécialiser en finance d’entreprise.
+Je souhaite aujourd’hui m’orienter vers les métiers du capital-investissement, qui me permettraient de conjuguer mes compétences financières et ma compréhension des enjeux techniques et opérationnels des entreprises afin d’évaluer leur potentiel, de construire des convictions d’investissement et d’accompagner les entrepreneurs dans leur développement.
 
-**Avant la remise :** compléter la présentation de Romain et attribuer les tâches de chaque jalon. Un courriel distinct doit présenter le projet et les deux membres à l'enseignant.
+
+
+**Avant la remise :**  attribuer les tâches de chaque jalon. Un courriel distinct doit présenter le projet et les deux membres à l'enseignant.
