@@ -11,7 +11,34 @@ Quels signaux financiers issus de l'analyse pluriannuelle des comptes annuels pu
 3. **Métrique** : Mesurer le risque relatif des profils signalés (leur taux de procédure rapporté au taux global), la part des procédures repérées et le nombre d'entreprises signalées.
 4. **Garde-fous** : Respecter la disponibilité temporelle des données, valider sur des années ultérieures, considérer les biais de publication et distinguer association et causalité.
 5. **Données** : Relier par SIREN les comptes INPI, les jugements BODACC et le profil Sirene, en conservant plusieurs exercices et leurs dates de clôture et de publication.
-6. **Plan** : Comparer les seuils simples (naive), la régression logistique (best) et le boosting (heavy), mesurer l'apport de l'historique et valider les signaux par segment. Les rôles restent à répartir.
+6. **Plan** :
+
+   - **Mathis — Constitution des données** : extraire, nettoyer et relier les
+     données INPI, BODACC et Sirene. Construire une base légère pour les premiers
+     essais et une base enrichie intégrant l’historique pluriannuel. Réaliser un
+     découpage temporel fixe entre entraînement, validation et test afin d’éviter
+     toute fuite d’information.
+   - **Romain — Analyse exploratoire** : étudier la qualité, la couverture et les
+     biais potentiels des données ; décrire la fréquence des procédures et analyser
+     les principaux ratios financiers selon le statut à douze mois.
+   - **Mathis — Modèle naïf** : construire une référence fondée sur des seuils
+     simples de ratios financiers, afin de comparer les modèles plus complexes à
+     une règle métier interprétable. Un KNN pourra être testé en complément.
+   - **Romain — Modèle best** : entraîner une régression logistique pour estimer la
+     probabilité qu’une entreprise connaisse son premier redressement ou sa première
+     liquidation judiciaire dans les douze mois.
+   - **Mathis — Modèle heavy** : entraîner un modèle de gradient boosting intégrant
+     les ratios financiers, leurs évolutions pluriannuelles et les variables de
+     contexte disponibles à la date de prévision.
+   - **Romain — Analyse de l’historique et robustesse** : mesurer l’apport des
+     variables historiques, interpréter les signaux retenus et vérifier la stabilité
+     des résultats selon le secteur d’activité, la taille et la période.
+   - **Mathis et Romain — Évaluation et restitution** : comparer les trois modèles
+     sur le jeu de test jamais utilisé, à l’aide du rappel, de la précision et du
+     taux de procédure parmi les entreprises signalées ; formuler les limites et
+     les recommandations d’usage métier.
+
+
 
 ## Qui sommes-nous ?
 
@@ -26,4 +53,4 @@ Je souhaite aujourd’hui m’orienter vers les métiers du capital-investisseme
 
 
 
-**Avant la remise :**  attribuer les tâches de chaque jalon. Un courriel distinct doit présenter le projet et les deux membres à l'enseignant.
+**Avant la remise :** Un courriel distinct doit présenter le projet et les deux membres à l'enseignant.
