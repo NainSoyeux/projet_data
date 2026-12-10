@@ -10,11 +10,11 @@ Quels signaux financiers issus de l'analyse pluriannuelle des comptes annuels pu
 2. **Cible** : Premier jugement BODACC de redressement ou de liquidation judiciaire dans les douze mois suivant la date de prévision.
 3. **Métrique** : Mesurer le risque relatif des profils signalés (leur taux de procédure rapporté au taux global), la part des procédures repérées et le nombre d'entreprises signalées.
 4. **Garde-fous** : Respecter la disponibilité temporelle des données, valider sur des années ultérieures, considérer les biais de publication et distinguer association et causalité.
-5. **Données** : Relier par SIREN les comptes INPI, les jugements BODACC et le profil Sirene, en conservant plusieurs exercices et leurs dates de clôture et de publication.
+5. **Données** : Relier par SIREN les comptes INPI, les jugements BODACC et le profil Sirene. Étudier séparément les secteurs NAF 43, 47 et 56. Conserver tous les postes publics des comptes disponibles, leurs exercices, leurs dates de clôture et de dépôt, ainsi que les dates de jugement et de publication.
 6. **Plan** :
    - **Mathis — Constitution des données** : extraire, nettoyer et relier les
-     données INPI, BODACC et Sirene. Construire une base légère pour les premiers
-     essais et une base enrichie. Réaliser un découpage fixe entre les entreprises pour créer des sets d'entraînement, validation et de test.
+     données INPI, BODACC et Sirene. Construire une base unique conservant
+     l'historique pluriannuel des postes financiers extraits des comptes. Réaliser un découpage fixe entre les entreprises pour créer des sets d'entraînement, validation et de test.
    - **Romain — Analyse exploratoire** : étudier la qualité, la couverture et les
      biais potentiels des données, décrire la fréquence des procédures et analyser les principaux ratios financiers selon le statut à douze mois.
    - **Mathis — Modèle naïf** : construire un modèle de référence simple et

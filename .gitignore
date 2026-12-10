@@ -224,3 +224,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Regenerable pipeline artifacts, including extracts, manifests, and DuckDB files
+/data/sector_selection/
+/data/sector_43/
+/data/sector_47/
+/data/sector_56/
+/data/multisector/
+/data/sector_selection_47/
+/data/sector_selection_56/
+/data/sources/
