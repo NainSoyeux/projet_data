@@ -133,12 +133,18 @@ def build(accounts: dict[str, Path], sirene_periods: Path, opening_events: Path,
                    * EXCLUDE (sector, siren, target_year, first_judgment_date,
                               account_1, account_2, account_3)
             FROM joined
-            WHERE account_1 IS NOT NULL OR account_2 IS NOT NULL OR account_3 IS NOT NULL
+            WHERE account_1 IS NOT NULL AND account_2 IS NOT NULL AND account_3 IS NOT NULL
         ''')
         duplicates = db.execute('''SELECT COUNT(*) -
             COUNT(DISTINCT (sector, siren, target_year)) FROM study_panel''').fetchone()[0]
         if duplicates:
             raise ValueError(f'{duplicates} observations entreprise–année dupliquées')
+        incomplete = db.execute('''SELECT COUNT(*) FROM study_panel
+            WHERE available_balances <> 3 OR has_three_balances <> 1
+               OR account_id_n_1 IS NULL OR account_id_n_2 IS NULL
+               OR account_id_n_3 IS NULL''').fetchone()[0]
+        if incomplete:
+            raise ValueError(f'{incomplete} observations sans trois bilans')
         results = db.execute('''SELECT sector, target_year, COUNT(*),
             SUM(first_opening_observed_n), SUM(has_three_balances)
             FROM study_panel GROUP BY sector, target_year

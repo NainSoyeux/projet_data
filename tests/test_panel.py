@@ -67,13 +67,19 @@ class PanelTests(unittest.TestCase):
             self.assertEqual(a[2023]['first_opening_observed_n'], '0')
             self.assertEqual(a[2024]['first_opening_observed_n'], '1')
             self.assertEqual(a[2024]['account_id_n_1'], '2023')
+            # Protocole rétrospectif : le bilan N-1 déposé en N reste admis,
+            # même lorsque le dépôt suit le jugement BODACC en N.
+            self.assertEqual(a[2024]['filing_date_n_1'], '2024-06-01')
             self.assertEqual(a[2024]['account_id_n_2'], '2022-revised')
             self.assertEqual(a[2024]['account_id_n_3'], '2021')
             self.assertEqual(a[2023]['account_id_n_1'], '2022')
             self.assertEqual(a[2023]['split'], a[2024]['split'])
             b = [row for row in rows if row['siren'] == '987654321']
-            self.assertEqual([(row['target_year'], row['available_balances']) for row in b],
-                             [('2025', '1')])
+            self.assertEqual(b, [])
+            self.assertTrue(all(row['available_balances'] == '3' for row in rows))
+            self.assertTrue(all(row['has_three_balances'] == '1' for row in rows))
+            self.assertTrue(all(row[f'account_id_n_{lag}'] for row in rows
+                                for lag in (1, 2, 3)))
 
     def test_pipeline_builds_one_csv_from_three_sectors(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -91,7 +97,7 @@ class PanelTests(unittest.TestCase):
                                          'dateClotureExercice': f'{year}-12-31',
                                          'codeTypeBilan': 'S', 'codeConfidentialite': '0',
                                          'codeDevise': 'EUR'},
-                            'detail': {'pages': [{'liasses': [{'code': '110', 'm1': '100'}]}]},
+                            'detail': {'pages': [{'liasses': [{'code': '110', 'm3': '100'}]}]},
                         }},
                     })
             with ZipFile(archive, 'w') as stream:
@@ -117,6 +123,8 @@ class PanelTests(unittest.TestCase):
             with output.open(newline='') as stream:
                 rows = list(csv.DictReader(stream))
             self.assertEqual({row['sector'] for row in rows}, {'43', '47', '56'})
+            self.assertTrue(all(row['s_110_m3_n_1'] == '100' for row in rows))
+            self.assertTrue(all(row['s_142_m3_n_1'] == '' for row in rows))
             self.assertFalse(list(root.glob('panel_build_*')))
 
 

@@ -7,6 +7,7 @@ import csv
 import gzip
 import hashlib
 import json
+import re
 from collections import Counter
 from pathlib import Path
 from zipfile import ZipFile
@@ -27,16 +28,12 @@ def load_mapping() -> tuple[list[str], dict[str, list[str]]]:
     return fields, c_to_s
 
 
-def amount(value: object) -> int:
-    """Même normalisation entière que parse_reports.py du dépôt de référence."""
+def amount(value: object) -> int | None:
+    """Conserve la différence entre un montant nul et un poste absent/invalide."""
     if value is None:
-        return 0
+        return None
     token = str(value).strip()
-    if token[:1] in ('+', '-'):
-        digits = token[1:]
-    else:
-        digits = token
-    return int(token) if digits.isdigit() else 0
+    return int(token) if re.fullmatch(r'[+-]?\d+', token) else None
 
 
 def normalized_s_posts(values: list[dict], balance_type: str,
@@ -44,10 +41,11 @@ def normalized_s_posts(values: list[dict], balance_type: str,
     flat = {f"{item['code']}.{column}": amount(item.get(column))
             for item in values for column in ('m1', 'm2', 'm3', 'm4')}
     if balance_type == 'C':
-        return {field: sum(flat.get(source, 0) for source in c_to_s[field.split('.')[0]])
+        return {field: sum(present) if (present := [flat[source] for source in
+                c_to_s[field.split('.')[0]] if flat.get(source) is not None]) else None
                 for field in fields}
     if balance_type == 'S':
-        return {field: flat.get(field, 0) for field in fields}
+        return {field: flat.get(field) for field in fields}
     return {field: None for field in fields}
 
 

@@ -25,7 +25,11 @@ class FinancialStatementsTests(unittest.TestCase):
         self.assertEqual(converted['014.m3'], 7)
         self.assertEqual(converted['210.m1'], 12)
         self.assertEqual(converted['209.m1'], 13)
-        self.assertEqual(converted['088.m3'], 0)
+        self.assertIsNone(converted['088.m3'])
+        self.assertEqual(multisector.normalized_s_posts(
+            [{'code': 'CO', 'm3': '0'}], 'C', fields, mapping)['110.m3'], 0)
+        self.assertIsNone(multisector.normalized_s_posts(
+            [{'code': 'CO', 'm3': ''}], 'C', fields, mapping)['110.m3'])
         self.assertEqual(multisector.normalized_s_posts(values, 'K', fields, mapping)['110.m3'], None)
 
     def test_scan_keeps_all_available_years_and_all_original_columns(self):
