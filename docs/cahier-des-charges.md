@@ -6,25 +6,25 @@ Quels signaux financiers issus de l'analyse pluriannuelle des comptes annuels pu
 
 ## Cadrage
 
-1. **Décision** : Sélectionner les signaux financiers à surveiller pour prioriser l'examen des dossiers, en complément des outils existants.
-2. **Cible** : Premier jugement BODACC de redressement ou de liquidation judiciaire dans les douze mois suivant la date de prévision.
-3. **Métrique** : Mesurer le risque relatif des profils signalés (leur taux de procédure rapporté au taux global), la part des procédures repérées et le nombre d'entreprises signalées.
-4. **Garde-fous** : Respecter la disponibilité temporelle des données, valider sur des années ultérieures, considérer les biais de publication et distinguer association et causalité.
-5. **Données** : Relier par SIREN les comptes INPI, les jugements BODACC et le profil Sirene. Étudier séparément les secteurs NAF 43, 47 et 56. Conserver tous les postes publics des comptes disponibles, leurs exercices, leurs dates de clôture et de dépôt, ainsi que les dates de jugement et de publication.
+1. **Décision** : Repérer les signaux financiers associés à une première procédure en N et évaluer leur intérêt pour prioriser l'examen des dossiers.
+2. **Cible** : 1 si la première ouverture observée de redressement ou liquidation survient en N, 0 sinon ; une ligne par entreprise et année cible.
+3. **Métrique** : Comparer le risque relatif des dossiers signalés, la part des premières procédures repérées et le nombre de dossiers à examiner.
+4. **Garde-fous** : Étude rétrospective ; bilan N−1 déposé en N admis, première procédure observée depuis 2017 et publications BODACC tardives possibles.
+5. **Données** : Bilans INPI de N−3 à N−1, procédures BODACC en N et historique Sirene ; secteurs 43, 47 et 56, années 2020 à 2025, CSV unique.
 6. **Plan** :
    - **Mathis — Constitution des données** : extraire, nettoyer et relier les
-     données INPI, BODACC et Sirene. Construire une base unique conservant
-     l'historique pluriannuel des postes financiers extraits des comptes. Réaliser un découpage fixe entre les entreprises pour créer des sets d'entraînement, validation et de test.
+     données INPI, BODACC et Sirene. Construire un CSV unique conservant
+     les postes financiers de N−3 à N−1. Réaliser un découpage fixe par entreprise pour créer des jeux d'entraînement, validation et de test, sans présence d'un SIREN dans plusieurs jeux.
    - **Romain — Analyse exploratoire** : étudier la qualité, la couverture et les
-     biais potentiels des données, décrire la fréquence des procédures et analyser les principaux ratios financiers selon le statut à douze mois.
+     biais potentiels des données, décrire la fréquence des premières procédures par secteur et année et analyser les principaux ratios financiers selon le statut.
    - **Mathis — Modèle naïf** : construire un modèle de référence simple et
      interprétable, fondé sur des seuils de ratios financiers, par un arbre de décision peu profond (CART)
-   - **Romain — Modèle best** : entraîner une régression logistique pour estimer la probabilité qu’une entreprise connaisse son premier redressement ou sa première liquidation judiciaire dans les douze mois.
+   - **Romain — Modèle best** : entraîner une régression logistique par secteur pour estimer la probabilité d'une première ouverture en année N.
    - **Mathis — Modèle heavy** : entraîner un modèle XGBoost intégrant
-     les ratios financiers, leurs évolutions pluriannuelles et les variables de
-     contexte disponibles à la date de prévision.
+     les ratios financiers, leurs évolutions de N−3 à N−1 et les variables de
+     contexte retenues dans l'étude.
    - **Romain — Analyse de l’historique et robustesse** : mesurer l’apport des
-     variables historiques, interpréter les signaux retenus et vérifier la stabilité des résultats selon le secteur d’activité, la taille et la période.
+     variables historiques, interpréter les signaux retenus et vérifier la stabilité des résultats par année et taille.
    - **Mathis et Romain — Évaluation et restitution** : comparer les trois modèles sur le jeu de test, à l’aide du rappel, de la précision et du taux de procédure parmi les entreprises signalées, formuler les limites et les recommandations d’usage métier.
 
 ## Qui sommes-nous ?

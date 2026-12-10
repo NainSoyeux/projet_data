@@ -2,4 +2,4 @@
 
 [Notebook](main.ipynb) · [Cahier des charges](docs/cahier-des-charges.md)
 
-Projet de machine learning pour anticiper la défaillance des entreprises françaises à 12 mois à partir de leurs comptes annuels publics. Croisement des données INPI, BODACC et Sirene, préparation des données et comparaison de modèles, avec une évaluation chronologique et une analyse de leur utilité pour le suivi des risques clients et fournisseurs.
+Projet de machine learning pour identifier, à partir des comptes annuels publics pluriannuels, les entreprises dont le risque d'une première ouverture observée de redressement ou de liquidation judiciaire dépasse celui de leur secteur. Croisement des données INPI, BODACC et Sirene sur les années cibles 2020 à 2025, préparation d'un CSV entreprise–année et comparaison de modèles entraînés séparément pour la construction (43), le commerce (47) et la restauration (56).

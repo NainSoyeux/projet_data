@@ -157,24 +157,32 @@ def extract_bodacc_collective_parse_row(row: dict) -> dict | None:
     return {'siren': match.group(1), 'announcement_id': row['id'], 'publication_date': row.get('dateparution') or '', 'judgment_date': build_events_parse_judgment_date(judgment.get('date')), 'event_type': build_events_classify(judgment.get('famille'), judgment.get('nature')), 'judgment_family': judgment.get('famille') or '', 'judgment_nature': judgment.get('nature') or '', 'publicationavis': row.get('publicationavis') or '', 'parution': row.get('parution') or '', 'numeroannonce': row.get('numeroannonce') or '', 'typeavis_lib': row.get('typeavis_lib') or '', 'type_personne': person.get('typePersonne') or '', 'parutionavisprecedent': row.get('parutionavisprecedent') or ''}
 
 def extract_bodacc_collective_extract(start: date, end: date, output: Path) -> dict:
+    # Certains avis historiques contiennent un champ JSON supérieur à 128 Kio.
+    csv.field_size_limit(16 * 1024 * 1024)
     where = f"familleavis='collective' AND dateparution >= '{start}' AND dateparution < '{end}'"
     url = extract_bodacc_collective_BASE + '?' + urlencode({'where': where, 'select': extract_bodacc_collective_SOURCE_COLUMNS})
     output.parent.mkdir(parents=True, exist_ok=True)
     raw_count = kept = missing_siren = 0
-    with urlopen(Request(url, headers={'User-Agent': 'projet-data-sector/1.0', 'Accept-Encoding': 'identity'}), timeout=180) as response:
-        with gzip.open(output, 'wt', encoding='utf-8', newline='') as file:
-            writer = csv.DictWriter(file, fieldnames=extract_bodacc_collective_FIELDS)
-            writer.writeheader()
-            for source_row in csv.DictReader(io.TextIOWrapper(response, encoding='utf-8-sig', newline=''), delimiter=';'):
-                raw_count += 1
-                row = extract_bodacc_collective_parse_row(source_row)
-                if row is None:
-                    missing_siren += 1
-                    continue
-                if row['type_personne'] not in ('pm', ''):
-                    continue
-                writer.writerow(row)
-                kept += 1
+    temporary = output.with_suffix(output.suffix + '.part')
+    temporary.unlink(missing_ok=True)
+    try:
+        with urlopen(Request(url, headers={'User-Agent': 'projet-data-sector/1.0', 'Accept-Encoding': 'identity'}), timeout=180) as response:
+            with gzip.open(temporary, 'wt', encoding='utf-8', newline='') as file:
+                writer = csv.DictWriter(file, fieldnames=extract_bodacc_collective_FIELDS)
+                writer.writeheader()
+                for source_row in csv.DictReader(io.TextIOWrapper(response, encoding='utf-8-sig', newline=''), delimiter=';'):
+                    raw_count += 1
+                    row = extract_bodacc_collective_parse_row(source_row)
+                    if row is None:
+                        missing_siren += 1
+                        continue
+                    if row['type_personne'] not in ('pm', ''):
+                        continue
+                    writer.writerow(row)
+                    kept += 1
+        temporary.replace(output)
+    finally:
+        temporary.unlink(missing_ok=True)
     digest = hashlib.sha256()
     with output.open('rb') as file:
         for chunk in iter(lambda : file.read(4 * 1024 * 1024), b''):
