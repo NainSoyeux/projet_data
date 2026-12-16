@@ -1,0 +1,70 @@
+{
+  "version": "cart_v1_retrospective",
+  "panel_sha256": "da021e8d62763b57b24bd6e0e418b414b7a3d2e2687f4c5d44c2296c63aafc47",
+  "selection": {
+    "split_hash_prefix": "panel_v1|",
+    "splits": [
+      "train",
+      "validation"
+    ],
+    "alert_fraction": 0.1,
+    "metric": "expected_recall_at_10_percent_with_uniform_boundary_ties",
+    "tie_break_for_concrete_list": [
+      "score_desc",
+      "siren_asc",
+      "target_year_asc"
+    ],
+    "random_state": 42
+  },
+  "features_file_pattern": "data/multisector/model_ready/{sector}/light_unscaled_parameters.json",
+  "sectors": {
+    "43": {
+      "max_depth": 3,
+      "min_samples_leaf": 0.05,
+      "class_weight": null,
+      "expected_leaves": 5,
+      "predictors": [
+        "equity_to_assets_n1_missing",
+        "equity_to_assets_n1",
+        "operating_margin_n1_missing",
+        "operating_margin_n1",
+        "return_on_assets_n1_missing",
+        "return_on_assets_n1"
+      ],
+      "train_sha256": "cbab52c0b2076ec15d5deeabbbcfe0a163ff34f9dac28a4ae795cef523af8732",
+      "validation_sha256": "69b9a08903314c33d705675b10fc44f250aa234579ad2dfc5c217c1043c1d6ad"
+    },
+    "47": {
+      "max_depth": 3,
+      "min_samples_leaf": 0.03,
+      "class_weight": null,
+      "expected_leaves": 7,
+      "predictors": [
+        "equity_to_assets_n1_missing",
+        "equity_to_assets_n1",
+        "operating_margin_n1_missing",
+        "operating_margin_n1",
+        "return_on_assets_n1_missing",
+        "return_on_assets_n1"
+      ],
+      "train_sha256": "b1bbb264043dce77c0bd1fd61cb15a4c155609893b57e485602ddb00784b1feb",
+      "validation_sha256": "f42a95c53a988fa6b0537ac1e331f55d183173571d1dd68b64c352a0dc77c938"
+    },
+    "56": {
+      "max_depth": 3,
+      "min_samples_leaf": 0.05,
+      "class_weight": null,
+      "expected_leaves": 8,
+      "predictors": [
+        "equity_to_assets_n1_missing",
+        "equity_to_assets_n1",
+        "operating_margin_n1_missing",
+        "operating_margin_n1",
+        "return_on_assets_n1_missing",
+        "return_on_assets_n1"
+      ],
+      "train_sha256": "357c2cb9115462c97fb23a62330c38bbf48af898d7253266755ea9376c0e4d7f",
+      "validation_sha256": "63947477e3e0906439790a84dde4a2d9be271231e688a4b2e96c21c185e29c86"
+    }
+  }
+}
