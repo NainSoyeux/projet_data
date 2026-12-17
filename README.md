@@ -1,12 +1,12 @@
 # Anticiper la défaillance des entreprises
 
-[Notebook](main.ipynb) · [Cahier des charges](docs/cahier-des-charges.md) · [Sources et reproduction](docs/sources.md)
+[Notebook](main.ipynb) · [Cahier des charges](docs/cahier-des-charges.md)
 
-Projet de machine learning pour identifier, à partir des comptes annuels publics pluriannuels, les entreprises dont le risque d'une première ouverture observée de redressement ou de liquidation judiciaire dépasse celui de leur secteur. Croisement des données INPI, BODACC et Sirene sur les années cibles 2020 à 2025, préparation d'un CSV entreprise–année et comparaison de modèles entraînés séparément pour la construction (43), le commerce (47) et la restauration (56).
+Le projet cherche à repérer les entreprises susceptibles d'entrer en redressement ou en liquidation judiciaire. Il utilise leurs comptes annuels (INPI), les annonces du BODACC et l'historique Sirene. L'étude porte sur les années 2020 à 2025 et sur trois secteurs : construction (43), commerce (47) et restauration (56). Le notebook compare un arbre de décision, une régression logistique et XGBoost.
 
-## Reproduction
+## Reproduire les résultats
 
-Le même flux sert à tous les modèles : construire le panneau, préparer les jeux sectoriels, puis exécuter les analyses. Placer d'abord dans `data/sources/` les onze fichiers décrits dans [la documentation des sources](docs/sources.md). Ces données volumineuses ne sont pas dans Git. Leurs empreintes sont figées dans `config/source_manifest.json`.
+Les données brutes (environ 4,8 Go) ne sont pas dans le dépôt. Placer dans `data/sources/` l'archive INPI `stock_RNE_comptes_annuels_NIVEAU1_20260320_1400.zip`, le fichier `sirene_historique_20261201.parquet` et les neuf fichiers `bodacc_collective_*.csv.gz`. Les noms et les empreintes des fichiers utilisés sont dans [le manifeste](config/source_manifest.json).
 
 ```bash
 make setup
@@ -15,5 +15,5 @@ make reproduce
 make test
 ```
 
-`make reproduce` installe les dépendances, reconstruit les données, vérifie la configuration du CART puis exécute le notebook. Le CART, la régression logistique, XGBoost et les contrôles de robustesse sont tous calculés dans le notebook. Sur macOS, XGBoost exige aussi la bibliothèque système OpenMP (`brew install libomp`). Un clone seul ne suffit pas tant que les sources ne sont pas fournies. Le notebook décrit les limites temporelles de l'étude.
+`make reproduce` reconstruit les jeux de données et exécute le notebook. Sur macOS, installer aussi OpenMP avec `brew install libomp` pour utiliser XGBoost.
 

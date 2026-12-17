@@ -40,7 +40,7 @@ def main() -> None:
     args = parser.parse_args()
     problems = check(args.directory, args.manifest)
     if problems:
-        raise SystemExit('\n'.join(problems) + '\nVoir docs/sources.md pour obtenir les fichiers attendus.')
+        raise SystemExit('\n'.join(problems) + '\nVoir README.md pour la liste des fichiers attendus.')
     print('Sources conformes au cliché du jalon 2')
 
 
