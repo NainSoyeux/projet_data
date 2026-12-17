@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import argparse
+import csv
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -11,12 +13,37 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def sha256(path: Path) -> str:
+def sha256(path: Path, *, compressed: bool = False) -> str:
     digest = hashlib.sha256()
-    with path.open('rb') as source:
+    opener = gzip.open if compressed else Path.open
+    with opener(path, 'rb') as source:
         for block in iter(lambda: source.read(8 * 1024 * 1024), b''):
             digest.update(block)
     return digest.hexdigest()
+
+
+def rows_sha256(path: Path) -> str:
+    row_hashes = []
+    with gzip.open(path, 'rt', encoding='utf-8', newline='') as source:
+        for row in csv.reader(source):
+            encoded = json.dumps(row, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+            row_hashes.append(hashlib.sha256(encoded).digest())
+    digest = hashlib.sha256()
+    for row_hash in sorted(row_hashes):
+        digest.update(row_hash)
+    return digest.hexdigest()
+
+
+def matches(path: Path, details: dict) -> bool:
+    if not path.is_file():
+        return False
+    try:
+        if 'content_sha256' in details:
+            return (sha256(path, compressed=True) == details['content_sha256'] or
+                    'rows_sha256' in details and rows_sha256(path) == details['rows_sha256'])
+        return path.stat().st_size == details['bytes'] and sha256(path) == details['sha256']
+    except (OSError, EOFError):
+        return False
 
 
 def check(directory: Path, manifest: Path) -> list[str]:
@@ -26,10 +53,8 @@ def check(directory: Path, manifest: Path) -> list[str]:
         path = directory / filename
         if not path.is_file():
             problems.append(f'Absent : {path}')
-        elif path.stat().st_size != details['bytes']:
-            problems.append(f'Taille différente : {path}')
-        elif sha256(path) != details['sha256']:
-            problems.append(f'Empreinte SHA-256 différente : {path}')
+        elif not matches(path, details):
+            problems.append(f'Contenu ou empreinte différente : {path}')
     return problems
 
 
