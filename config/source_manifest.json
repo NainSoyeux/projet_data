@@ -1,0 +1,46 @@
+{
+  "bodacc_collective_2017.csv.gz": {
+    "bytes": 2400671,
+    "sha256": "c481ca5572723640fde6a49b9b6a2d44daa713e6190f1d07b791e2a3dce8c28c"
+  },
+  "bodacc_collective_2018.csv.gz": {
+    "bytes": 2348974,
+    "sha256": "12323488aa7150d726bf517223f58d2567a9982ef529a71fc4a7bc3262f536c7"
+  },
+  "bodacc_collective_2019.csv.gz": {
+    "bytes": 2331143,
+    "sha256": "d493ecc7661b96baa87b5a599d863f2e2163b5c737b6ea1ea7ec1dfc6d7d2618"
+  },
+  "bodacc_collective_2020.csv.gz": {
+    "bytes": 1896174,
+    "sha256": "70b0855466a39473759556ce1a47bc40db8d7851d9eb6dc66f2fb11dc8cecef6"
+  },
+  "bodacc_collective_2021.csv.gz": {
+    "bytes": 1757014,
+    "sha256": "b59ec44acfdd6de68ab3c453349b86da489d778658b8648213b5d3d3e17b3608"
+  },
+  "bodacc_collective_2022.csv.gz": {
+    "bytes": 1745353,
+    "sha256": "401cc3d34b814cd4db494b590005cdcac8439e83ba508787762b407272306c59"
+  },
+  "bodacc_collective_2023.csv.gz": {
+    "bytes": 2129586,
+    "sha256": "543530aa28f3dd893ad402fabfe59f3eac5c9555fc462efc6ea7389fd6e5aa14"
+  },
+  "bodacc_collective_2024_2025.csv.gz": {
+    "bytes": 5389014,
+    "sha256": "be867298043c64e7f35d6290e93df319dbab0fb7bc4ff625b0f2bc151cdb2a28"
+  },
+  "bodacc_collective_2026.csv.gz": {
+    "bytes": 2769343,
+    "sha256": "87584db5ed85e9c6958c177fa9566950646e97ec0cbd15fb1fa243b70c6c056d"
+  },
+  "sirene_historique_20261201.parquet": {
+    "bytes": 871289374,
+    "sha256": "f401bbc67f790f6b27c897da27ea15c8d8a2df7fd771f33a46ffdb501a09f70d"
+  },
+  "stock_RNE_comptes_annuels_NIVEAU1_20260320_1400.zip": {
+    "bytes": 4298343268,
+    "sha256": "518c4d0b314726a331e538385085abc5d68f42945dedb427e6200a588d370321"
+  }
+}
