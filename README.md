@@ -13,5 +13,5 @@ make reproduce
 make test
 ```
 
-`make reproduce` installe les dépendances, reconstruit les données et exécute le notebook. Il vérifie actuellement la configuration du CART ; les futurs modèles devront être ajoutés à cette même commande. Un clone seul ne suffit pas tant que les sources ne sont pas fournies. Le notebook décrit les limites temporelles de l'étude.
+`make reproduce` installe les dépendances, reconstruit les données, vérifie la configuration du CART puis exécute le notebook. Le CART, la régression logistique, XGBoost et les contrôles de robustesse sont tous calculés dans le notebook. Sur macOS, XGBoost exige aussi la bibliothèque système OpenMP (`brew install libomp`). Un clone seul ne suffit pas tant que les sources ne sont pas fournies. Le notebook décrit les limites temporelles de l'étude.
 

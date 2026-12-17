@@ -7,10 +7,10 @@ Quels signaux financiers issus de l'analyse pluriannuelle des comptes annuels pu
 ## Cadrage
 
 1. **Décision** : Repérer les signaux financiers associés à une première procédure en N et évaluer leur intérêt pour prioriser l'examen des dossiers.
-2. **Cible** : 1 si la première ouverture observée de redressement ou liquidation survient en N, 0 sinon ; une ligne par entreprise et année cible.
+2. **Cible** : 1 si la première ouverture observée de redressement ou liquidation survient en N, 0 sinon. Une ligne par entreprise et année cible.
 3. **Métrique** : Comparer le risque relatif des dossiers signalés, la part des premières procédures repérées et le nombre de dossiers à examiner.
-4. **Garde-fous** : Étude rétrospective ; bilan N−1 déposé en N admis, première procédure observée depuis 2017 et publications BODACC tardives possibles.
-5. **Données** : Bilans INPI de N−3 à N−1, procédures BODACC en N et historique Sirene ; secteurs 43, 47 et 56, années 2020 à 2025, CSV unique.
+4. **Garde-fous** : Étude rétrospective. Bilan N−1 déposé en N admis, première procédure observée depuis 2017 et publications BODACC tardives possibles.
+5. **Données** : Bilans INPI de N−3 à N−1, procédures BODACC en N et historique Sirene. Secteurs 43, 47 et 56, années 2020 à 2025, CSV unique.
 6. **Plan** :
    - **Mathis — Constitution des données** : extraire, nettoyer et relier les
      données INPI, BODACC et Sirene. Construire un CSV unique conservant
