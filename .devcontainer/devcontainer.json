@@ -1,0 +1,9 @@
+{
+  "name": "Projet Data",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
+  "postCreateCommand": "make setup",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {"label": "Interface Projet Data", "onAutoForward": "notify"}
+  }
+}

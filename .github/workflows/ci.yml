@@ -22,4 +22,4 @@ jobs:
       - name: Tests
         run: make test VENV_PY=python
       - name: Vérifier le notebook
-        run: python -c "import nbformat; nbformat.validate(nbformat.read('main.ipynb', as_version=4))"
+        run: python -c "import nbformat; nbformat.validate(nbformat.read('notebooks/main.ipynb', as_version=4))"

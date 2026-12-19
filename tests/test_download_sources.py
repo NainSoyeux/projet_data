@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from check_sources import matches, rows_sha256
 from download_sources import INPI_FILENAME, fetch_inpi, fetch_sirene, load_env
 

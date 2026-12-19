@@ -8,7 +8,7 @@ import pandas as pd
 from fastapi.testclient import TestClient
 from sklearn.tree import DecisionTreeClassifier
 
-from app.main import create_app
+from app.main import DEFAULT_MODELS, app, create_app
 from app.scoring import RATIO_NAMES, transform_ratios
 
 
@@ -39,6 +39,21 @@ def ratios(heavy=False):
 
 
 class AppTests(unittest.TestCase):
+    def test_packaged_models_work_without_source_data(self):
+        self.assertEqual(DEFAULT_MODELS.name, 'models')
+        with TestClient(app) as client:
+            self.assertEqual(client.get('/health').status_code, 200)
+            versions = client.get('/version').json()['models']
+            for sector, models in versions.items():
+                for model, details in models.items():
+                    with self.subTest(sector=sector, model=model):
+                        self.assertIsNotNone(details)
+                        payload = {'sector': sector, 'model': model,
+                                   'ratios': {name: 0.1 for name in details['required_ratios']}}
+                        response = client.post('/predict', json=payload)
+                        self.assertEqual(response.status_code, 200)
+                        self.assertTrue(0 <= response.json()['rank_100'] <= 100)
+
     def test_selected_model_uses_its_own_inputs_and_reference(self):
         with tempfile.TemporaryDirectory() as directory:
             for sector in ('43', '47', '56'):

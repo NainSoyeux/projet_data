@@ -9,7 +9,7 @@ from zipfile import ZipFile
 import duckdb
 import json
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 import multisector
 import panel
 import panel_pipeline

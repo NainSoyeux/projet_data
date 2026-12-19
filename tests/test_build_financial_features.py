@@ -2,7 +2,7 @@ import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from inpi import build_financial_features_FEATURES as FEATURES, build_financial_features_build_features as build_features, build_financial_features_parse_amount as parse_amount
 

@@ -17,7 +17,7 @@ from pydantic import BaseModel, ConfigDict, FiniteFloat
 from app.scoring import required_ratios, transform_ratios
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_MODELS = ROOT / 'data/multisector/serving'
+DEFAULT_MODELS = ROOT / 'app/models'
 STATIC = Path(__file__).resolve().parent / 'static'
 SECTORS = ('43', '47', '56')
 MODELS = ('cart', 'logistic', 'xgboost')
@@ -54,7 +54,7 @@ def create_app(model_dir: Path = DEFAULT_MODELS) -> FastAPI:
                 for model in MODELS:
                     load_model(sector, model)
         except (OSError, ValueError, ImportError) as error:
-            raise HTTPException(status_code=503, detail='Modèles absents ou illisibles. Exécuter make reproduce.') from error
+            raise HTTPException(status_code=503, detail='Modèles absents ou illisibles. Exécuter make package-models.') from error
         return {'status': 'ok', 'sectors': SECTORS, 'models': MODELS}
 
     @app.get('/version')
@@ -77,7 +77,7 @@ def create_app(model_dir: Path = DEFAULT_MODELS) -> FastAPI:
         try:
             bundle = load_model(request.sector, request.model)
         except (OSError, ValueError, ImportError) as error:
-            raise HTTPException(status_code=503, detail='Modèle absent. Exécuter make reproduce.') from error
+            raise HTTPException(status_code=503, detail='Modèle absent. Exécuter make package-models.') from error
         values = request.ratios
         required = set(required_ratios(bundle))
         if set(values) != required:

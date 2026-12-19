@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from observations import build_unified_observations_build as build, build_unified_observations_bodacc_at as bodacc_at, build_unified_observations_sirene_at as sirene_at
 from observations import select_latest_accounts_FIELDS as LATEST_FIELDS
