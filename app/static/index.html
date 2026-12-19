@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signaux financiers · Projet Data</title>
+  <link rel="stylesheet" href="/static/styles.css?v=0.3.0">
+  <script src="/static/app.js?v=0.3.0" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Projet Data · démonstration</p>
+      <h1>Examiner un profil financier</h1>
+      <p>Renseignez les ratios d'une entreprise pour obtenir un score de classement. Le modèle sert à prioriser une analyse humaine, pas à décider d'un crédit.</p>
+      <p id="status" class="status" role="status">Vérification des modèles…</p>
+    </header>
+
+    <form id="prediction-form">
+      <div class="selectors">
+        <div><label for="sector">Secteur d'activité</label>
+          <select id="sector" name="sector" required>
+            <option value="43">43 · Construction</option>
+            <option value="47">47 · Commerce</option>
+            <option value="56">56 · Restauration</option>
+          </select>
+        </div>
+        <div><label for="model">Modèle</label>
+          <select id="model" name="model" required>
+            <option value="cart">Arbre de décision (CART)</option>
+            <option value="logistic">Régression logistique</option>
+            <option value="xgboost">XGBoost</option>
+          </select>
+        </div>
+      </div>
+      <p id="model-info" class="hint" role="status"></p>
+
+      <section class="year">
+        <h2>Ratios du dernier exercice clos <span>N−1</span></h2>
+        <div class="fields">
+          <div><label for="equity_to_assets_n1">Fonds propres / actif</label><div class="percent-field"><input id="equity_to_assets_n1" name="equity_to_assets_n1" type="number" step="any" inputmode="decimal" placeholder="Ex. 25" required><span aria-hidden="true">%</span></div></div>
+          <div><label for="operating_margin_n1">Marge d'exploitation</label><div class="percent-field"><input id="operating_margin_n1" name="operating_margin_n1" type="number" step="any" inputmode="decimal" placeholder="Ex. 8" required><span aria-hidden="true">%</span></div></div>
+          <div><label for="return_on_assets_n1">Résultat net / actif</label><div class="percent-field"><input id="return_on_assets_n1" name="return_on_assets_n1" type="number" step="any" inputmode="decimal" placeholder="Ex. 3" required><span aria-hidden="true">%</span></div></div>
+        </div>
+      </section>
+      <section class="year" id="historical-inputs" hidden>
+        <h2>Ratios historiques <span>N−2 et N−3</span></h2>
+        <p>Le modèle historique utilise ces six valeurs en plus des trois ratios N−1.</p>
+        <h3>Exercice N−2</h3>
+        <div class="fields" data-year="2"></div>
+        <h3>Exercice N−3</h3>
+        <div class="fields" data-year="3"></div>
+      </section>
+
+      <button type="submit">Calculer le score</button>
+      <p class="hint">Saisir directement les pourcentages : 25 représente 25 %. Une valeur négative est possible.</p>
+    </form>
+
+    <section id="result" class="result" hidden aria-live="polite"></section>
+    <footer>
+      <p>Étude rétrospective. La disponibilité des bilans avant une procédure n'est pas établie pour tous les dossiers. Le rang situe un profil parmi les dossiers de validation du même secteur et du même modèle ; il n'est pas une probabilité.</p>
+      <a href="/docs">Documentation de l'API</a>
+    </footer>
+  </main>
+</body>
+</html>
