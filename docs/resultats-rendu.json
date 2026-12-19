@@ -1,0 +1,152 @@
+{
+  "source": "notebooks/defaillance.ipynb, cellule 62, tableau_comparaison_finale, jeu test, budget 10 %",
+  "43": {
+    "n": 16657,
+    "positives": 99,
+    "alerts": 1666,
+    "cart": {
+      "detected_expected": 45.2,
+      "recall_pct": 45.7,
+      "precision_pct": 2.71,
+      "lift": 4.57
+    },
+    "logistic": {
+      "detected_expected": 50.0,
+      "recall_pct": 50.5,
+      "precision_pct": 3.0,
+      "lift": 5.05
+    },
+    "xgboost": {
+      "detected_expected": 48.0,
+      "recall_pct": 48.5,
+      "precision_pct": 2.88,
+      "lift": 4.85
+    }
+  },
+  "47": {
+    "n": 17536,
+    "positives": 76,
+    "alerts": 1754,
+    "cart": {
+      "detected_expected": 36.4,
+      "recall_pct": 47.9,
+      "precision_pct": 2.07,
+      "lift": 4.79
+    },
+    "logistic": {
+      "detected_expected": 35.0,
+      "recall_pct": 46.1,
+      "precision_pct": 2.0,
+      "lift": 4.6
+    },
+    "xgboost": {
+      "detected_expected": 36.0,
+      "recall_pct": 47.4,
+      "precision_pct": 2.05,
+      "lift": 4.74
+    }
+  },
+  "56": {
+    "n": 9494,
+    "positives": 62,
+    "alerts": 949,
+    "cart": {
+      "detected_expected": 21.8,
+      "recall_pct": 35.2,
+      "precision_pct": 2.3,
+      "lift": 3.52
+    },
+    "logistic": {
+      "detected_expected": 22.0,
+      "recall_pct": 35.5,
+      "precision_pct": 2.32,
+      "lift": 3.55
+    },
+    "xgboost": {
+      "detected_expected": 22.0,
+      "recall_pct": 35.5,
+      "precision_pct": 2.32,
+      "lift": 3.55
+    }
+  },
+  "scenario_eur": {
+    "review_cost_per_alert": 200,
+    "benefit_per_detected_procedure": 10000,
+    "scope": "43 logistic, 47 CART, 56 CART",
+    "note": "Hypothèses illustratives, non estimées à partir des données"
+  },
+  "uncertainty": {
+    "method": "500 bootstrap replicates, resampling SIREN within each sector; top 10% of sampled rows; percentile 95% intervals. Exploratory, not a prospective validation.",
+    "sectors": {
+      "43": {
+        "cart": {
+          "recall_pct": 45.7,
+          "ci95_pct": [
+            36.6,
+            54.6
+          ]
+        },
+        "logistic": {
+          "recall_pct": 50.5,
+          "ci95_pct": [
+            41.1,
+            61.1
+          ]
+        },
+        "xgboost": {
+          "recall_pct": 48.5,
+          "ci95_pct": [
+            37.9,
+            58.5
+          ]
+        }
+      },
+      "47": {
+        "cart": {
+          "recall_pct": 47.9,
+          "ci95_pct": [
+            36.6,
+            58.9
+          ]
+        },
+        "logistic": {
+          "recall_pct": 46.1,
+          "ci95_pct": [
+            33.3,
+            56.1
+          ]
+        },
+        "xgboost": {
+          "recall_pct": 47.4,
+          "ci95_pct": [
+            36.5,
+            58.2
+          ]
+        }
+      },
+      "56": {
+        "cart": {
+          "recall_pct": 35.2,
+          "ci95_pct": [
+            24.2,
+            46.4
+          ]
+        },
+        "logistic": {
+          "recall_pct": 35.5,
+          "ci95_pct": [
+            21.6,
+            46.1
+          ]
+        },
+        "xgboost": {
+          "recall_pct": 35.5,
+          "ci95_pct": [
+            24.6,
+            47.7
+          ]
+        }
+      }
+    }
+  }
+}

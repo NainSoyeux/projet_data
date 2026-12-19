@@ -10,7 +10,7 @@ from nbclient import NotebookClient
 
 
 ROOT = Path(__file__).resolve().parents[1]
-NOTEBOOK = ROOT / 'notebooks/main.ipynb'
+NOTEBOOK = ROOT / 'notebooks/defaillance.ipynb'
 
 
 def main() -> None:

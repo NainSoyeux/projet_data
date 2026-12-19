@@ -4,7 +4,7 @@ INPI_ARCHIVE ?= data/sources/stock_RNE_comptes_annuels_NIVEAU1_20260320_1400.zip
 SIRENE_SOURCE ?= data/sources/sirene_historique_20261201.parquet
 BODACC_SOURCES := $(addprefix data/sources/bodacc_collective_,2017.csv.gz 2018.csv.gz 2019.csv.gz 2020.csv.gz 2021.csv.gz 2022.csv.gz 2023.csv.gz 2024_2025.csv.gz 2026.csv.gz)
 
-.PHONY: setup check-inputs verify-sources reproduce prepare notebook package-models verify-cart test serve
+.PHONY: setup check-inputs verify-sources reproduce prepare notebook package-models deliverables verify-cart test serve
 
 setup:
 	$(PYTHON) -m venv .venv
@@ -36,6 +36,9 @@ notebook:
 
 package-models:
 	$(VENV_PY) batch/package_models.py
+
+deliverables:
+	$(VENV_PY) batch/build_deliverables.py
 
 test:
 	$(VENV_PY) -m unittest discover -s tests

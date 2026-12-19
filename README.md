@@ -1,6 +1,6 @@
 # Anticiper la défaillance des entreprises
 
-[Notebook](notebooks/main.ipynb) · [Cahier des charges](docs/cahier-des-charges.md) · [Sources](data/README.md)
+[Notebook](notebooks/defaillance.ipynb) · [Cahier des charges](docs/cahier-des-charges.md) · [Sources](data/README.md) · [Rapport](docs/rapport.pdf) · [Soutenance](slides/soutenance.pdf)
 
 [![Tests](https://github.com/NainSoyeux/projet_data/actions/workflows/ci.yml/badge.svg)](https://github.com/NainSoyeux/projet_data/actions/workflows/ci.yml)
 
@@ -51,4 +51,10 @@ curl -X POST http://127.0.0.1:8000/predict \
 ```
 
 La CI exécute les tests et valide la structure du notebook sans les données brutes. Le calcul complet se vérifie avec `make reproduce` après récupération des sources.
+
+## Rendu final
+
+Le [rapport](docs/rapport.pdf) reprend les dix sections du rendu, la fiche des modèles, le plan de suivi, l'analyse AI Act et l'annexe IA. Les chiffres proviennent du [notebook](notebooks/defaillance.ipynb) et de son [récapitulatif](docs/resultats-rendu.json). Le [mémo client](docs/memo-client.pdf) présente un scénario en euros fondé sur des hypothèses à valider. La [fiche individuelle de Mathis](docs/fiche-individuelle-mathis.pdf) doit être relue et confirmée par lui avant la remise. Les [slides PDF](slides/soutenance.pdf) comptent neuf pages. Les textes sources des trois documents sont réunis dans [rendu.md](docs/rendu.md).
+
+Après une modification du texte source, `make deliverables` régénère les PDF du rapport, du mémo, de la fiche individuelle et des slides.
 
