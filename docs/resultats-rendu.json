@@ -148,5 +148,135 @@
         }
       }
     }
+  },
+  "paired_tests": {
+    "method": "Exact McNemar on positive cases with concrete top-10% alert lists; nine comparisons Holm-adjusted. Exploratory after model selection.",
+    "comparisons": [
+      {
+        "sector": "43",
+        "first": "cart",
+        "second": "logistic",
+        "only_first": 2,
+        "only_second": 7,
+        "p_exact": 0.17969,
+        "p_holm": 1.0
+      },
+      {
+        "sector": "43",
+        "first": "cart",
+        "second": "xgboost",
+        "only_first": 6,
+        "only_second": 9,
+        "p_exact": 0.60724,
+        "p_holm": 1.0
+      },
+      {
+        "sector": "43",
+        "first": "logistic",
+        "second": "xgboost",
+        "only_first": 8,
+        "only_second": 6,
+        "p_exact": 0.79053,
+        "p_holm": 1.0
+      },
+      {
+        "sector": "47",
+        "first": "cart",
+        "second": "logistic",
+        "only_first": 8,
+        "only_second": 7,
+        "p_exact": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "sector": "47",
+        "first": "cart",
+        "second": "xgboost",
+        "only_first": 2,
+        "only_second": 2,
+        "p_exact": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "sector": "47",
+        "first": "logistic",
+        "second": "xgboost",
+        "only_first": 7,
+        "only_second": 8,
+        "p_exact": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "sector": "56",
+        "first": "cart",
+        "second": "logistic",
+        "only_first": 2,
+        "only_second": 3,
+        "p_exact": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "sector": "56",
+        "first": "cart",
+        "second": "xgboost",
+        "only_first": 4,
+        "only_second": 5,
+        "p_exact": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "sector": "56",
+        "first": "logistic",
+        "second": "xgboost",
+        "only_first": 4,
+        "only_second": 4,
+        "p_exact": 1.0,
+        "p_holm": 1.0
+      }
+    ]
+  },
+  "conformal": {
+    "method": "Class-conditional split conformal, alpha=0.1, nonconformity 1-p_true; 40% of test SIREN for calibration and 60% for evaluation. Exploratory because the test previously informed model discussion; no prospective coverage guarantee claimed.",
+    "sectors": {
+      "43": {
+        "model": "logistic",
+        "calibration_rows": 6680,
+        "calibration_positives": 35,
+        "evaluation_rows": 9977,
+        "evaluation_positives": 64,
+        "coverage_pct": 90.3,
+        "coverage_zero_pct": 90.3,
+        "coverage_one_pct": 95.3,
+        "singleton_pct": 33.3,
+        "ambiguous_pct": 66.7,
+        "empty_pct": 0.0
+      },
+      "47": {
+        "model": "cart",
+        "calibration_rows": 7042,
+        "calibration_positives": 26,
+        "evaluation_rows": 10494,
+        "evaluation_positives": 50,
+        "coverage_pct": 91.0,
+        "coverage_zero_pct": 91.0,
+        "coverage_one_pct": 100.0,
+        "singleton_pct": 9.2,
+        "ambiguous_pct": 90.8,
+        "empty_pct": 0.0
+      },
+      "56": {
+        "model": "cart",
+        "calibration_rows": 3728,
+        "calibration_positives": 28,
+        "evaluation_rows": 5766,
+        "evaluation_positives": 34,
+        "coverage_pct": 91.9,
+        "coverage_zero_pct": 91.8,
+        "coverage_one_pct": 100.0,
+        "singleton_pct": 8.3,
+        "ambiguous_pct": 91.7,
+        "empty_pct": 0.0
+      }
+    }
   }
 }

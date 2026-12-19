@@ -21,7 +21,9 @@ Le CART peu profond fournit une règle lisible sur trois ratios de N−1. La ré
 
 Nous avons comparé les trois modèles sur le même jeu test, en examinant les 10 % de dossiers les mieux classés dans chaque secteur. En construction, la logistique retrouve 50 des 99 procédures (50,5 % de rappel), contre 45,2 attendues pour le CART et 48 pour XGBoost. Dans le commerce, le CART en retrouve 36,4 attendues sur 76 (47,9 %), devant XGBoost à 36. En restauration, les trois modèles sont presque à égalité, autour de 22 procédures sur 62. Le tableau complet figure dans `resultats-rendu.json` et dans le notebook, cellule 62.
 
-Les comptes fractionnaires viennent des ex æquo du CART à la frontière des 10 % : nous répartissons les places restantes entre les dossiers de même score. Pour apprécier l'incertitude, nous avons rééchantillonné les entreprises par SIREN 500 fois. L'intervalle exploratoire à 95 % du rappel est de 41,1 à 61,1 % pour la logistique en 43, de 36,6 à 58,9 % pour le CART en 47 et de 24,2 à 46,4 % pour le CART en 56. Ces intervalles sont dans `resultats-rendu.json`, clé `uncertainty`. Les écarts entre modèles sont trop petits pour affirmer une supériorité ; nous n'avons pas effectué de test corrigé des comparaisons multiples.
+Les comptes fractionnaires viennent des ex æquo du CART à la frontière des 10 % : nous répartissons les places restantes entre les dossiers de même score. Pour apprécier l'incertitude, nous avons rééchantillonné les entreprises par SIREN 500 fois. L'intervalle exploratoire à 95 % du rappel est de 41,1 à 61,1 % pour la logistique en 43, de 36,6 à 58,9 % pour le CART en 47 et de 24,2 à 46,4 % pour le CART en 56. Ces intervalles sont dans `resultats-rendu.json`, clé `uncertainty`.
+
+Nous avons aussi comparé les listes concrètes d'alertes deux à deux sur les cas positifs, par un test exact de McNemar, puis corrigé les neuf comparaisons par la méthode de Holm. Toutes les valeurs p corrigées valent 1,0 (`resultats-rendu.json`, clé `paired_tests`). Nous ne pouvons donc pas établir qu'un modèle repère davantage de procédures que les autres à ce budget. Ce test reste exploratoire : les modèles ont déjà été commentés à partir du même jeu test.
 
 ## 5. Seuil et coût
 
@@ -29,15 +31,17 @@ Le seuil actuel est un **budget de revue**, 10 % par secteur, et non une probabi
 
 ## 6. Prédiction conforme
 
-**Non évaluée.** Le rang affiché par l'interface est un percentile sur les scores de validation du même secteur et du même modèle ; ce n'est ni une probabilité calibrée ni un ensemble de prédiction avec couverture garantie. Avant tout usage où une incertitude individuelle est nécessaire, réserver un jeu de calibration séparé, calculer une méthode conforme et mesurer sa couverture sur un test temporel.
+Nous avons essayé une méthode conforme par classe sur les modèles retenus, avec un objectif de couverture de 90 %. Les entreprises du test ont été séparées par SIREN : 40 % pour fixer les seuils de calibration, 60 % pour mesurer les ensembles obtenus. Sur cette seconde partie, la couverture observée est de 90,3 % en 43, 91,0 % en 47 et 91,9 % en 56. La couverture des procédures est respectivement 95,3 %, 100 % et 100 %, sur seulement 64, 50 et 34 cas positifs (`resultats-rendu.json`, clé `conformal`).
+
+Cette couverture ne signifie pas que l'outil sait conclure sur chaque dossier. Les ensembles contiennent les deux réponses possibles dans 66,7 % des cas en 43, 90,8 % en 47 et 91,7 % en 56. Dans ces cas, il doit s'abstenir. Le rang de l'interface reste distinct de cette analyse et ne devient pas une probabilité. Comme le jeu test a déjà servi à discuter les modèles et que plusieurs années d'une entreprise peuvent rester corrélées, cette expérience n'établit pas une garantie pour de futurs dossiers. Il faudrait une calibration indépendante sur des données ultérieures avant d'intégrer une abstention à l'API.
 
 ## 7. Équité
 
-La stabilité est seulement ventilée par année et taille approximée par l'actif, dans le notebook, cellule 69. Ce contrôle n'établit pas l'absence de biais entre groupes protégés ni entre entreprises avec ou sans comptes publics. Les petits sous-groupes contiennent peu de procédures ; en restauration, le CART n'en retrouve aucune parmi les six de 2020. Aucune conclusion d'équité réglementaire ne peut en être tirée.
+Nous avons comparé les rappels par année et par taille d'entreprise, approchée par l'actif N−1 (notebook, cellule 69). Pour les modèles de travail, le rappel des petites entreprises est de 25/39 en construction, 17/38 dans le commerce et 9/23 en restauration ; pour les grandes, il est de 16/34, 3/10 et 4/16. Ces écarts méritent une revue, mais les groupes comptent peu de procédures. En restauration, le CART ne retrouve aucune des six procédures de 2020. Ces découpages ne sont pas des groupes protégés et les entreprises sans trois bilans ne figurent pas dans l'étude. Nous ne pouvons donc pas conclure à l'équité du système ; un pilote devrait mesurer la couverture des entreprises exclues et faire définir les groupes pertinents par le client.
 
 ## 8. Suivi
 
-Un pilote nécessiterait de suivre, par secteur, le taux de bilans disponibles à la date d'alerte, la part de dossiers exclus, la distribution des trois ratios, le volume d'alertes et, après délai d'observation, le rappel et la précision. Le responsable du risque crédit déciderait de suspendre l'usage si la disponibilité ou les performances se dégradaient ; les seuils de surveillance restent à calibrer sur données futures. Voir plan de suivi en annexe.
+Nous proposons un suivi par secteur dès le pilote. Chaque mois, l'équipe données contrôle les dates de disponibilité et la part de dossiers exclus ; si plus de 5 % des dossiers proposés n'ont pas d'historique exploitable ou de date vérifiable, elle suspend leur classement et documente la cause. La validation modèle compare la distribution des trois ratios à la référence d'entraînement : un PSI supérieur à 0,10 déclenche une revue, supérieur à 0,20 une suspension jusqu'à décision. Pour éviter un indicateur instable, elle ne calcule le PSI que sur au moins 1 000 dossiers du secteur, sinon elle regroupe plusieurs mois. Après douze mois, elle compare le rappel et la précision au pilote de référence. Ces seuils sont des règles de départ à faire approuver et recalibrer sur données prospectives, pas des limites déduites du test.
 
 ## 9. Valeur en euros
 
@@ -61,11 +65,11 @@ Le dépôt tardif des bilans, la couverture partielle des entreprises, les publi
 
 **Modèles.** Un CART, une régression logistique et un XGBoost par secteur. La version légère utilise trois ratios N−1 ; la version historique ajoute les ratios N−2 et N−3 et leurs évolutions. La version servie est choisie sur validation. Neuf artefacts sont versionnés dans `app/models/` et chargés par l'API.
 
-**Résultats sur test au budget de 10 %.** En construction, la logistique atteint 50,5 % de rappel attendu et 3,00 % de précision. Dans le commerce, le CART atteint 47,9 % et 2,07 %. En restauration, le CART atteint 35,2 % et 2,30 %. Source : résultats du rendu (`resultats-rendu.json`), clés `recall_pct` et `precision_pct`. Les intervalles exploratoires à 95 % sur le rappel sont respectivement 41,1–61,1 %, 36,6–58,9 % et 24,2–46,4 % ; voir bootstrap par SIREN (`resultats-rendu.json`, clé `uncertainty`). Les écarts entre modèles sont petits. Aucun test de supériorité corrigé n'a été publié.
+**Résultats sur test au budget de 10 %.** En construction, la logistique atteint 50,5 % de rappel attendu et 3,00 % de précision. Dans le commerce, le CART atteint 47,9 % et 2,07 %. En restauration, le CART atteint 35,2 % et 2,30 %. Source : résultats du rendu (`resultats-rendu.json`), clés `recall_pct` et `precision_pct`. Les intervalles exploratoires à 95 % sur le rappel sont respectivement 41,1–61,1 %, 36,6–58,9 % et 24,2–46,4 % ; voir la clé `uncertainty`. Aucun des neuf tests appariés ne reste significatif après correction de Holm (`paired_tests`).
 
 **Sortie de l'interface.** Rang 0–100 par rapport aux scores de validation du même secteur et modèle. Ce rang n'est pas une probabilité calibrée. Les modèles pondérés peuvent produire des probabilités brutes mal calibrées.
 
-**Limites.** Disponibilité tardive des comptes, sélection des entreprises couvertes, faibles effectifs de procédures dans certains sous-groupes, stabilité temporelle non démontrée, équité non évaluée pour les groupes protégés. Latence de service non mesurée sur machine de référence. Une validation indépendante et prospective est requise avant usage opérationnel.
+**Limites.** Disponibilité tardive des comptes, sélection des entreprises couvertes, faibles effectifs de procédures dans certains sous-groupes, stabilité temporelle non démontrée, équité non évaluée pour les groupes protégés. L'essai conforme s'abstient très souvent. Latence de service non mesurée sur machine de référence. Une validation indépendante et prospective est requise avant usage opérationnel.
 
 ### B. Analyse des écarts AI Act
 
@@ -75,7 +79,7 @@ Les points à documenter avant un usage bancaire sont les suivants :
 
 - **Périmètre.** Faire signer au client les secteurs couverts, la finalité du classement et les usages interdits.
 - **Données.** Vérifier les droits de réutilisation, la disponibilité effective de chaque bilan et les entreprises exclues.
-- **Performance.** Compléter la comparaison par un test temporel indépendant et l'analyse des sous-groupes pertinents.
+- **Performance.** Compléter la comparaison exploratoire par un test temporel indépendant et l'analyse des sous-groupes pertinents.
 - **Supervision.** Définir qui examine un dossier, peut ignorer le score ou suspendre le service, et comment ces décisions sont tracées.
 - **Traçabilité.** Relier chaque réponse au modèle, aux données d'entraînement et à la version de l'API.
 - **Suivi.** Fixer des seuils d'alerte sur données pilotes, des responsables et un processus d'incident.
@@ -86,7 +90,7 @@ Les points à documenter avant un usage bancaire sont les suivants :
 
 Pendant un pilote, l'équipe données suivra chaque mois la part des bilans disponibles à la date d'alerte et celle des dossiers écartés faute de trois bilans. La validation modèle comparera, par secteur, la distribution des ratios et des rangs à la référence. Le responsable des analystes mesurera le volume d'alertes, le temps de revue et son coût réel. Après douze mois d'observation, une équipe indépendante comparera le rappel et la précision au processus actuel.
 
-Les seuils numériques de dérive ne sont pas fixés : aucune série de production n'existe pour les calibrer. Le responsable du risque crédit signe la décision d'ouverture, de maintien ou d'arrêt du pilote. Les changements de modèle nécessitent une nouvelle validation sur une période future.
+Les seuils provisoires du pilote sont une revue à PSI supérieur à 0,10 et une suspension à PSI supérieur à 0,20, sur au moins 1 000 dossiers du secteur ; plus de 5 % de dossiers sans historique ou date vérifiable suspend le classement de ces dossiers. Ils devront être recalibrés sur les premières données prospectives. Le responsable du risque crédit signe la décision d'ouverture, de maintien ou d'arrêt du pilote. Les changements de modèle nécessitent une nouvelle validation sur une période future.
 
 ### D. Annexe sur l’usage de l’IA
 

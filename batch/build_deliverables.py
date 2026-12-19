@@ -153,9 +153,14 @@ def slides():
             'Nous avons supposé 200 € par revue et 10 000 € de valeur par procédure repérée.',
             'La banque doit nous donner ses coûts avant toute décision.'],8,
             highlight=('208 200 €','solde illustratif sur le volume du test'),source='Source : mémo client ; hypothèses non observées')
+        slide(pdf,'Notre essai conforme conduit souvent à s’abstenir',[
+            'La couverture observée approche 90 % sur la partie de contrôle du test.',
+            'Mais les deux réponses restent possibles pour la plupart des dossiers du commerce et de la restauration.'],9,
+            highlight=('91 %','d’ensembles ambigus environ en 47 et 56'),
+            source='Source : resultats-rendu.json, clé conformal ; essai exploratoire')
         slide(pdf,'Nous proposons un pilote, pas un déploiement',[
             'Dater la disponibilité des bilans et tester une année future.',
-            'Mesurer les coûts réels, la stabilité et l’incertitude avec une validation indépendante.'],9,
+            'Mesurer les coûts réels, la stabilité et l’incertitude avec une validation indépendante.'],10,
             highlight=('Étape suivante','une évaluation prospective avec revue humaine'),source='Source : rapport, limites et décision')
 
 
